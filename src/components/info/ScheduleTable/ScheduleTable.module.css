@@ -1,0 +1,77 @@
+/* ===== SCHEDULE TABLE STYLES ===== */
+.schedule-table {
+  background: rgba(255, 255, 255, 0.05);
+  border: 2px solid rgba(148, 185, 255, 0.2);
+  border-radius: 20px;
+  padding: 25px;
+  backdrop-filter: blur(10px);
+}
+
+.schedule-table__title {
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin-bottom: 25px;
+  background: linear-gradient(90deg, var(--text-primary), var(--light-electric));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  text-align: center;
+}
+
+.schedule-table__container {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.schedule-table__row {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  padding: 18px;
+  background: rgba(255, 255, 255, 0.08);
+  border-radius: 15px;
+  border-left: 4px solid var(--light-electric);
+  transition: all 0.3s ease;
+}
+
+.schedule-table__row:hover {
+  background: rgba(255, 255, 255, 0.12);
+  transform: translateX(10px);
+}
+
+.schedule-table__time {
+  min-width: 120px;
+  color: var(--light-electric);
+  font-weight: 600;
+  font-size: 15px;
+  font-family: 'Courier New', monospace;
+}
+
+.schedule-table__content {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.schedule-table__subject {
+  color: var(--text-primary);
+  font-weight: 600;
+  font-size: 16px;
+}
+
+.schedule-table__teacher {
+  color: var(--light-electric);
+  font-size: 14px;
+}
+
+.schedule-table__status {
+  font-size: 12px;
+  font-weight: 700;
+  padding: 6px 12px;
+  border-radius: 20px;
+  background: rgba(255, 255, 255, 0.1);
+  text-shadow: 0 0 5px currentColor;
+}

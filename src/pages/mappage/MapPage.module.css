@@ -1,0 +1,38 @@
+/* ===== MAP PAGE STYLES ===== */
+.map-page__container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 30px;
+  padding: 20px;
+  height: calc(100vh - 160px);
+}
+
+.map-page__controls {
+  display: flex;
+  gap: 20px;
+  align-items: center;
+}
+
+.map-page__selection {
+  background: rgba(0, 7, 255, 0.2);
+  border: 1px solid var(--electric-blue);
+  border-radius: 15px;
+  padding: 15px 30px;
+  color: var(--text-primary);
+  font-size: 18px;
+  font-weight: 600;
+  animation: selectionAppear 0.5s ease-out;
+  box-shadow: 0 0 20px rgba(0, 7, 255, 0.3);
+}
+
+@keyframes selectionAppear {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}

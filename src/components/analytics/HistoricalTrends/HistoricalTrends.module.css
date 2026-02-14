@@ -1,0 +1,125 @@
+/* ===== HISTORICAL TRENDS STYLES ===== */
+.historical-trends {
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: 20px;
+  padding: 30px;
+  border: 2px solid rgba(148, 185, 255, 0.2);
+  backdrop-filter: blur(10px);
+}
+
+.historical-trends__title {
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin-bottom: 30px;
+  background: linear-gradient(90deg, var(--text-primary), var(--light-electric));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.historical-trends__section {
+  margin-bottom: 35px;
+}
+
+.historical-trends__section:last-child {
+  margin-bottom: 0;
+}
+
+.section-title {
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--text-primary);
+  margin-bottom: 20px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+/* Comparison Cards */
+.comparison-cards {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+}
+
+.comparison-card {
+  background: rgba(255, 255, 255, 0.08);
+  border-radius: 15px;
+  padding: 25px;
+  text-align: center;
+  border: 1px solid rgba(148, 185, 255, 0.2);
+  transition: all 0.3s ease;
+}
+
+.comparison-card:hover {
+  border-color: var(--light-electric);
+  transform: translateY(-5px);
+}
+
+.comparison-card__period {
+  font-size: 14px;
+  color: var(--light-electric);
+  margin-bottom: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.comparison-card__value {
+  font-size: 32px;
+  font-weight: 800;
+  color: var(--text-primary);
+  margin-bottom: 10px;
+}
+
+.comparison-card__trend {
+  font-size: 14px;
+  color: var(--light-electric);
+  font-weight: 500;
+}
+
+.comparison-card__trend.up {
+  color: #00ff00;
+  font-weight: 700;
+  text-shadow: 0 0 10px rgba(0, 255, 0, 0.3);
+}
+
+/* Metrics Grid */
+.metrics-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 20px;
+}
+
+.metric-item {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  background: rgba(255, 255, 255, 0.08);
+  border-radius: 15px;
+  padding: 20px;
+  border: 1px solid rgba(148, 185, 255, 0.2);
+  transition: all 0.3s ease;
+}
+
+.metric-item:hover {
+  border-color: var(--light-electric);
+  transform: translateX(5px);
+}
+
+.metric-item__icon {
+  font-size: 24px;
+  filter: drop-shadow(0 0 5px currentColor);
+}
+
+.metric-item__value {
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin-bottom: 5px;
+}
+
+.metric-item__label {
+  font-size: 13px;
+  color: var(--light-electric);
+}

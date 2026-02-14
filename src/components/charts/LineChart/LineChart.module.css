@@ -1,0 +1,53 @@
+/* ===== LINE CHART STYLES ===== */
+.line-chart {
+  background: rgba(255, 255, 255, 0.02);
+  border-radius: 15px;
+  padding: 20px;
+  backdrop-filter: blur(10px);
+}
+
+.line-chart__svg {
+  display: block;
+  margin: 0 auto;
+}
+
+.line-chart__line {
+  stroke-dasharray: 1000;
+  stroke-dashoffset: 1000;
+  animation: drawLine 2s ease-in-out forwards;
+  stroke: var(--electric-blue);
+  stroke-width: 3;
+}
+
+.line-chart__point {
+  opacity: 0;
+  animation: fadeInPoint 0.5s ease-in-out forwards;
+  animation-delay: 1.5s;
+  fill: var(--electric-blue);
+  r: 5;
+}
+
+.line-chart__label, .line-chart__value {
+  opacity: 0;
+  animation: fadeInText 0.5s ease-in-out forwards;
+  animation-delay: 2s;
+  fill: var(--light-electric);
+}
+
+@keyframes drawLine {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes fadeInPoint {
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes fadeInText {
+  to {
+    opacity: 1;
+  }
+}

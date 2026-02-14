@@ -1,0 +1,152 @@
+/* main.css - оставляем только это */
+:root {
+  /* Основные цвета */
+  --electric-blue: #0007ff;
+  --light-electric: #94b9ff;
+  --dark-bg: #0a0f1e;
+  --darker-bg: #060916;
+  --card-bg: rgba(255, 255, 255, 0.05);
+  --card-border: rgba(148, 185, 255, 0.2);
+  
+  /* Градиенты */
+  --gradient-primary: linear-gradient(135deg, var(--electric-blue) 0%, var(--light-electric) 100%);
+  
+  /* Эффекты */
+  --glow-blue: 0 0 20px rgba(0, 7, 255, 0.5);
+  --shadow-heavy: 0 10px 30px rgba(0, 0, 0, 0.4);
+  
+  /* Текст */
+  --text-primary: #ffffff;
+  --text-secondary: #94b9ff;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Inter', 'Segoe UI', system-ui, sans-serif;
+  background: var(--dark-bg);
+  color: var(--text-primary);
+  overflow-x: hidden;
+  min-height: 100vh;
+  position: relative;
+}
+
+/* Общие анимации */
+@keyframes float {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-10px); }
+}
+
+@keyframes glowPulse {
+  0%, 100% { opacity: 0.5; }
+  50% { opacity: 1; }
+}
+
+@keyframes slideInUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Общие компоненты */
+.page {
+  min-height: 100vh;
+  padding: 20px;
+  animation: fadeIn 0.8s ease-out;
+}
+
+.page-header {
+  text-align: center;
+  margin-bottom: 40px;
+  padding: 30px 20px;
+  background: rgba(255, 255, 255, 0.02);
+  border-radius: 20px;
+  border: 1px solid var(--card-border);
+  backdrop-filter: blur(10px);
+  animation: slideInUp 0.6s ease-out;
+}
+
+/* Карточки */
+.card {
+  background: var(--card-bg);
+  border: 2px solid var(--card-border);
+  border-radius: 20px;
+  padding: 25px;
+  backdrop-filter: blur(10px);
+}
+
+/* Домашняя страница */
+.home-page {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  text-align: center;
+  gap: 2.5rem;
+}
+
+.home-title {
+  color: white;
+  font-size: 4rem;
+  font-weight: 800;
+  margin: 0;
+  line-height: 1.2;
+  background: linear-gradient(90deg, 
+    #ffffff 0%,
+    #94b9ff 25%,
+    #0007ff 50%,
+    #94b9ff 75%,
+    #ffffff 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  background-size: 200% auto;
+  animation: shimmer 3s linear infinite;
+}
+
+@keyframes shimmer {
+  to {
+    background-position: 200% center;
+  }
+}
+
+.home-button {
+  background: var(--gradient-primary);
+  color: white;
+  border: none;
+  border-radius: 25px;
+  padding: 1.2rem 2.5rem;
+  font-size: 1.3rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+/* Dashboard */
+.dashboard-page {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  background: var(--dark-bg);
+}
+
+/* Адаптивность */
+@media (max-width: 768px) {
+  .home-title {
+    font-size: 2.5rem;
+  }
+  
+  .page {
+    padding: 10px;
+  }
+}

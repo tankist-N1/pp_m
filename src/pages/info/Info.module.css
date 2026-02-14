@@ -1,0 +1,594 @@
+/* ===== INFO PAGE STYLES ===== */
+.infoPage {
+  min-height: 100vh;
+  background: linear-gradient(135deg, #0a0a0f 0%, #14141f 100%);
+  padding: 20px;
+  color: #e9ecef;
+}
+
+.pageHeader {
+  text-align: center;
+  padding: 40px 20px 30px;
+  background: rgba(0, 0, 0, 0.3);
+  border-radius: 20px;
+  margin-bottom: 30px;
+  border: 1px solid rgba(77, 171, 247, 0.2);
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+}
+
+.title {
+  font-size: 2.8rem;
+  font-weight: 800;
+  margin: 0;
+  background: linear-gradient(90deg, #4dabf7, #339af0, #228be6);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  letter-spacing: 0.5px;
+  text-shadow: 0 2px 10px rgba(77, 171, 247, 0.3);
+}
+
+.subtitle {
+  font-size: 1.2rem;
+  color: #adb5bd;
+  margin-top: 10px;
+  font-weight: 400;
+  opacity: 0.9;
+}
+
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 30px;
+}
+
+/* Selection Panel */
+.selectionPanel {
+  background: rgba(30, 30, 40, 0.7);
+  border-radius: 20px;
+  overflow: hidden;
+  border: 1px solid rgba(77, 171, 247, 0.2);
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
+  backdrop-filter: blur(10px);
+}
+
+.selectionCard {
+  padding: 30px;
+}
+
+.cardHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 30px;
+  padding-bottom: 20px;
+  border-bottom: 1px solid rgba(77, 171, 247, 0.2);
+}
+
+.cardTitle {
+  font-size: 1.5rem;
+  font-weight: 700;
+  margin: 0;
+  color: #e9ecef;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.cardIcon {
+  font-size: 1.8rem;
+}
+
+.fileCounter {
+  background: rgba(77, 171, 247, 0.15);
+  color: #4dabf7;
+  padding: 8px 16px;
+  border-radius: 12px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  border: 1px solid rgba(77, 171, 247, 0.3);
+}
+
+.dropdownSection {
+  margin-bottom: 30px;
+}
+
+.dropdownLabel {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 1.1rem;
+  color: #adb5bd;
+  margin-bottom: 15px;
+  font-weight: 500;
+}
+
+.labelIcon {
+  font-size: 1.3rem;
+}
+
+.dropdownWrapper {
+  position: relative;
+}
+
+.dropdown {
+  width: 100%;
+  padding: 16px 20px;
+  font-size: 1rem;
+  background: rgba(20, 20, 30, 0.8);
+  border: 2px solid rgba(77, 171, 247, 0.3);
+  border-radius: 12px;
+  color: #e9ecef;
+  appearance: none;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  font-family: inherit;
+}
+
+.dropdown:focus {
+  outline: none;
+  border-color: #4dabf7;
+  box-shadow: 0 0 0 3px rgba(77, 171, 247, 0.2);
+}
+
+.dropdown:hover:not(:disabled) {
+  border-color: #339af0;
+}
+
+.dropdown:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.loadingIndicator {
+  position: absolute;
+  right: 20px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: #4dabf7;
+  font-size: 0.9rem;
+}
+
+.selectedFileInfo {
+  margin-top: 15px;
+  padding: 12px 18px;
+  background: rgba(77, 171, 247, 0.1);
+  border-radius: 10px;
+  border: 1px solid rgba(77, 171, 247, 0.2);
+  color: #e9ecef;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.fileInfoIcon {
+  font-size: 1.2rem;
+}
+
+.buttons {
+  display: flex;
+  gap: 15px;
+  flex-wrap: wrap;
+}
+
+.backButton,
+.startButton,
+.refreshButton {
+  flex: 1;
+  min-width: 200px;
+  padding: 14px 24px;
+  border-radius: 12px;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  border: none;
+  font-family: inherit;
+}
+
+.backButton {
+  background: rgba(255, 255, 255, 0.1);
+  color: #adb5bd;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.backButton:hover:not(:disabled) {
+  background: rgba(255, 255, 255, 0.15);
+  border-color: rgba(255, 255, 255, 0.3);
+  transform: translateY(-2px);
+}
+
+.startButton {
+  background: linear-gradient(135deg, #4dabf7, #228be6);
+  color: white;
+  border: none;
+  box-shadow: 0 4px 15px rgba(77, 171, 247, 0.3);
+}
+
+.startButton:hover:not(:disabled) {
+  background: linear-gradient(135deg, #339af0, #1c7ed6);
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(77, 171, 247, 0.4);
+}
+
+.startButton:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.refreshButton {
+  background: rgba(51, 154, 240, 0.1);
+  color: #4dabf7;
+  border: 1px solid rgba(77, 171, 247, 0.3);
+}
+
+.refreshButton:hover:not(:disabled) {
+  background: rgba(51, 154, 240, 0.2);
+  border-color: rgba(77, 171, 247, 0.5);
+  transform: translateY(-2px);
+}
+
+.spinner {
+  display: inline-block;
+  width: 16px;
+  height: 16px;
+  border: 2px solid rgba(255, 255, 255, 0.3);
+  border-radius: 50%;
+  border-top-color: white;
+  animation: spin 1s ease-in-out infinite;
+  margin-right: 8px;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* Error Message */
+.errorMessage {
+  margin-top: 20px;
+  padding: 16px 20px;
+  background: rgba(255, 107, 107, 0.1);
+  border: 1px solid rgba(255, 107, 107, 0.3);
+  border-radius: 12px;
+  color: #ff6b6b;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 0.95rem;
+}
+
+.errorIcon {
+  font-size: 1.2rem;
+}
+
+/* Chart Section */
+.chartSection {
+  background: rgba(30, 30, 40, 0.7);
+  border-radius: 20px;
+  padding: 30px;
+  border: 1px solid rgba(77, 171, 247, 0.2);
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
+  min-height: 500px;
+  backdrop-filter: blur(10px);
+}
+
+.chartContent {
+  display: flex;
+  flex-direction: column;
+  gap: 30px;
+}
+
+.chartContainer {
+  height: 400px;
+  width: 100%;
+}
+
+/* Stats Panel */
+.statsPanel {
+  background: rgba(20, 20, 30, 0.6);
+  border-radius: 16px;
+  padding: 25px;
+  border: 1px solid rgba(77, 171, 247, 0.15);
+}
+
+.statsHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 25px;
+  padding-bottom: 15px;
+  border-bottom: 1px solid rgba(77, 171, 247, 0.2);
+}
+
+.statsHeader h3 {
+  margin: 0;
+  font-size: 1.3rem;
+  color: #e9ecef;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.statsIcon {
+  font-size: 1.5rem;
+}
+
+.durationBadge {
+  background: linear-gradient(135deg, #4dabf7, #228be6);
+  color: white;
+  padding: 6px 15px;
+  border-radius: 20px;
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.statsGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+  gap: 20px;
+}
+
+.statItem {
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: 12px;
+  padding: 20px;
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  transition: all 0.3s ease;
+  border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.statItem:hover {
+  background: rgba(255, 255, 255, 0.08);
+  border-color: rgba(77, 171, 247, 0.3);
+  transform: translateY(-3px);
+}
+
+.statIcon {
+  font-size: 1.8rem;
+  width: 50px;
+  height: 50px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(77, 171, 247, 0.15);
+  border-radius: 10px;
+}
+
+.statContent {
+  flex: 1;
+}
+
+.statLabel {
+  font-size: 0.85rem;
+  color: #adb5bd;
+  margin-bottom: 5px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.statValue {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: #e9ecef;
+}
+
+.statSubtext {
+  font-size: 0.8rem;
+  color: #4dabf7;
+  margin-top: 3px;
+}
+
+.rawDataInfo {
+  margin-top: 25px;
+  padding-top: 20px;
+  border-top: 1px solid rgba(77, 171, 247, 0.15);
+}
+
+.rawDataTitle {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: #adb5bd;
+  font-size: 0.9rem;
+  margin-bottom: 10px;
+}
+
+.rawDataIcon {
+  font-size: 1.1rem;
+}
+
+.rawDataStats {
+  display: flex;
+  gap: 20px;
+  font-size: 0.85rem;
+  color: #868e96;
+}
+
+.rawDataStat {
+  padding: 6px 12px;
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: 8px;
+}
+
+/* Placeholder */
+.placeholder {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 400px;
+  gap: 20px;
+  text-align: center;
+  opacity: 0.7;
+}
+
+.placeholderIcon {
+  font-size: 4rem;
+  opacity: 0.5;
+}
+
+.placeholderTitle {
+  font-size: 1.5rem;
+  color: #e9ecef;
+  font-weight: 600;
+}
+
+.placeholderText {
+  font-size: 1.1rem;
+  color: #adb5bd;
+  max-width: 600px;
+  line-height: 1.5;
+}
+
+.placeholderHint {
+  margin-top: 10px;
+  padding: 10px 20px;
+  background: rgba(77, 171, 247, 0.1);
+  border-radius: 10px;
+  font-size: 0.9rem;
+  color: #4dabf7;
+}
+
+/* Animations */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.selectionCard,
+.chartSection {
+  animation: fadeIn 0.6s ease-out;
+}
+
+@keyframes pulse {
+  0% {
+    box-shadow: 0 0 0 0 rgba(77, 171, 247, 0.4);
+  }
+  70% {
+    box-shadow: 0 0 0 10px rgba(77, 171, 247, 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(77, 171, 247, 0);
+  }
+}
+
+.startButton {
+  animation: pulse 2s infinite;
+}
+
+.startButton:disabled {
+  animation: none;
+}
+
+/* Responsive Design */
+@media (max-width: 1024px) {
+  .container {
+    padding: 0 15px;
+  }
+  
+  .title {
+    font-size: 2.2rem;
+  }
+  
+  .statsGrid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 768px) {
+  .infoPage {
+    padding: 10px;
+  }
+  
+  .pageHeader {
+    padding: 30px 15px;
+  }
+  
+  .title {
+    font-size: 1.8rem;
+  }
+  
+  .subtitle {
+    font-size: 1rem;
+  }
+  
+  .selectionCard,
+  .chartSection {
+    padding: 20px;
+  }
+  
+  .buttons {
+    flex-direction: column;
+  }
+  
+  .backButton,
+  .startButton,
+  .refreshButton {
+    min-width: 100%;
+  }
+  
+  .statsGrid {
+    grid-template-columns: 1fr;
+  }
+  
+  .chartContainer {
+    height: 300px;
+  }
+  
+  .statValue {
+    font-size: 1.3rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .title {
+    font-size: 1.5rem;
+  }
+  
+  .cardTitle {
+    font-size: 1.2rem;
+  }
+  
+  .dropdown {
+    font-size: 0.9rem;
+  }
+  
+  .placeholderIcon {
+    font-size: 3rem;
+  }
+  
+  .placeholderTitle {
+    font-size: 1.2rem;
+  }
+  
+  .placeholderText {
+    font-size: 0.9rem;
+  }
+}
+.chartContainer {
+  height: 550px;
+  width: 100%;
+  margin-bottom: 30px;
+  position: relative;
+}
+
+.chartCanvas {
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(135deg, rgba(10, 10, 20, 0.8) 0%, rgba(20, 20, 35, 0.9) 100%);
+  border-radius: 15px;
+  border: 2px solid rgba(77, 171, 247, 0.4);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+}
